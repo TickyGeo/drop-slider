@@ -1,0 +1,52 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+.slider {
+    height: 100vh;
+    padding: 20px;
+    background: white;
+}
+
+.slider .screen {
+    height: 80%;
+    border: 4px solid black;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.slider .screen :is(.display, .item) {
+    height: 100%
+}
+
+.slider .list {
+    display: flex;
+    height: 20%;
+    column-gap: 25px;
+    padding-top: 10px;
+}
+
+.slider .list :is(.item, .display) {
+    width: 20%;
+    height: 100%;
+    border: 4px solid black;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .2s;
+}
+
+.slider .list :is(.item, .display):hover {
+    filter: brightness(.8);
+    cursor: pointer;
+}
+
+.slider :is(.list .item, .screen .display, .screen .item, .list .display) img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    transition: 1s;
+}
